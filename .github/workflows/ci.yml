@@ -27,16 +27,9 @@ jobs:
         with:
           python-version: "${{ matrix.python-version }}"
           working-directory: "${{ github.workspace }}"
-      - name: Install the locked dependency graph
-        run: uv sync --config-file uv.toml --frozen --all-groups
-      - name: Validate the portable lock
-        run: uv lock --config-file uv.toml --check
-      - name: Lint
-        run: uv run --frozen ruff check .
-      - name: Test archive security and behavior
-        run: uv run --frozen pytest tests/ -q
-      - name: Audit the locked environment
-        run: uv audit --frozen
+      - uses: tsilva/.github/.github/actions/python-uv-checks@b0d42da40e2246758ef6fdc9e9d2f6ec043fcde0
+        with:
+          pytest-paths: tests/
       - name: Import and CLI smoke tests
         run: |
           uv run --frozen python -c "import py7zr, pygments, unarch"
