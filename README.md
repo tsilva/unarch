@@ -35,7 +35,7 @@ uv sync --config-file uv.toml --frozen --all-groups
 uv run --frozen pytest tests/ -v
 ```
 
-Dependency resolution keeps the seven-day release-age setting in `uv.toml` and
+Dependency resolution keeps the 24-hour release-age setting in `uv.toml` and
 the security constraints in `[tool.uv]` in `pyproject.toml`. The lock includes patched Brotli decoding. CI uses `uv audit --frozen` to audit the
 complete lock without the former pip-audit development dependency, preserving
 Python 3.10 support. Keep both files with
