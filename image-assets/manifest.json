@@ -1,0 +1,11 @@
+{
+  "project_name": "unarch",
+  "assets": [
+    {
+      "key": "root-logo",
+      "path": "../logo.png",
+      "width": 977,
+      "height": 1024
+    }
+  ]
+}
