@@ -33,7 +33,7 @@ jobs:
         with:
           python-version: "${{ matrix.python-version }}"
           working-directory: "${{ github.workspace }}"
-      - uses: tsilva/.github/.github/actions/python-uv-checks@c73183789a39ae9cb2543ae5c3059c8cbe64121a
+      - uses: tsilva/.github/.github/actions/python-uv-checks@2847031508ac85758de6089ba3f90c90989c29b7
         with:
           pytest-paths: tests/
       - name: Import and CLI smoke tests
